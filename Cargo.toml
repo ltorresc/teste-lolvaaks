@@ -1,0 +1,18 @@
+[package]
+name = "rust_aim_trainer"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bevy = "0.13"
+rand = "0.8"
+
+# Adicionamos o motor de física 3D compatível com Bevy 0.13
+bevy_rapier3d = "0.25.0"
+
+# Otimizações para máximo desempenho no modo "release"
+# Isso diz ao compilador para otimizar tudo ao máximo quando você rodar com 'cargo run --release'
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
